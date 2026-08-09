@@ -1,0 +1,3786 @@
+<!DOCTYPE html>
+<html>
+<head>
+                <style>* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #07070b;
+  --panel: #101016;
+  --panel2: #15151d;
+  --border: rgba(255,255,255,.09);
+  --text: #f5f5f7;
+  --muted: #9696a3;
+  --gold: #d8ad62;
+  --gold2: #f0cc83;
+  --danger: #ef6464;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      circle at 75% 5%,
+      rgba(216,173,98,.10),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 10% 30%,
+      rgba(100,80,160,.08),
+      transparent 30%
+    ),
+    var(--bg);
+
+  color: var(--text);
+  font-family:
+    Inter,
+    Arial,
+    sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+
+/* NAVBAR */
+
+.navbar {
+  height: 76px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(7,7,11,.78);
+  backdrop-filter: blur(20px);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.logo {
+  font-weight: 900;
+  letter-spacing: 3px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo span {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: linear-gradient(
+    135deg,
+    var(--gold),
+    #7e5a26
+  );
+  color: #111;
+}
+
+.navbar nav {
+  display: flex;
+  gap: 25px;
+}
+
+.navbar nav a {
+  color: var(--muted);
+  transition: .2s;
+}
+
+.navbar nav a:hover {
+  color: white;
+}
+
+#accountArea {
+  margin-left: auto;
+}
+
+
+/* BUTTONS */
+
+.button {
+  border: 1px solid var(--border);
+  background: #14141b;
+  color: white;
+  border-radius: 12px;
+  padding: 12px 18px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  transition: .2s;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255,255,255,.2);
+}
+
+.button.gold {
+  color: #17120a;
+  border: none;
+  font-weight: 800;
+  background: linear-gradient(
+    135deg,
+    var(--gold2),
+    var(--gold)
+  );
+}
+
+.button.danger {
+  background: rgba(239,100,100,.1);
+  color: #ff8585;
+  border-color: rgba(239,100,100,.2);
+}
+
+.full {
+  width: 100%;
+}
+
+
+/* HERO */
+
+.hero {
+  max-width: 1250px;
+  margin: auto;
+  padding: 110px 30px 90px;
+  min-height: 650px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 80px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 800;
+  margin-bottom: 15px;
+}
+
+.hero h1 {
+  font-size: clamp(55px, 7vw, 95px);
+  line-height: .9;
+  letter-spacing: -5px;
+}
+
+.hero h1 span {
+  color: var(--gold);
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 520px;
+  margin: 30px 0;
+  line-height: 1.7;
+  font-size: 17px;
+}
+
+.heroButtons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+
+/* HERO CARD */
+
+.heroCard {
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+.glow {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: rgba(216,173,98,.13);
+  filter: blur(80px);
+}
+
+.fakeWindow {
+  width: min(470px,100%);
+  min-height: 340px;
+  background: linear-gradient(
+    145deg,
+    #19191f,
+    #0d0d12
+  );
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow:
+    0 40px 100px rgba(0,0,0,.6);
+  transform: rotate(2deg);
+  position: relative;
+}
+
+.windowTop {
+  height: 45px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  padding-left: 18px;
+}
+
+.windowTop span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #555;
+}
+
+.windowContent {
+  padding: 55px;
+}
+
+.fakeIcon {
+  font-size: 50px;
+  color: var(--gold);
+}
+
+.windowContent h3 {
+  font-size: 30px;
+  margin: 15px 0 8px;
+}
+
+.windowContent p {
+  color: var(--muted);
+}
+
+.fakeButton {
+  margin-top: 35px;
+  display: inline-block;
+  background: var(--gold);
+  color: #17120a;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: 900;
+}
+
+
+/* SECTIONS */
+
+.section {
+  max-width: 1250px;
+  margin: auto;
+  padding: 40px 30px 100px;
+}
+
+.sectionHeader,
+.pageHeader,
+.dashboardHeader,
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+h1 {
+  font-size: 52px;
+  letter-spacing: -2px;
+}
+
+h2 {
+  font-size: 30px;
+  margin-bottom: 20px;
+}
+
+.page {
+  max-width: 1250px;
+  margin: auto;
+  padding: 70px 30px 100px;
+}
+
+.pageHeader {
+  margin-bottom: 45px;
+}
+
+.pageHeader p,
+.dashboardHeader p {
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+
+/* PROJECT GRID */
+
+.projectGrid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fill, minmax(260px,1fr));
+  gap: 20px;
+}
+
+.card {
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,.055),
+    rgba(255,255,255,.018)
+  );
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: .25s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(216,173,98,.35);
+}
+
+.cover {
+  height: 150px;
+  display: grid;
+  place-items: center;
+  font-size: 60px;
+  background:
+    radial-gradient(
+      circle,
+      rgba(216,173,98,.14),
+      transparent 65%
+    ),
+    #101016;
+}
+
+.cardBody {
+  padding: 20px;
+}
+
+.cardBody h3 {
+  font-size: 20px;
+}
+
+.cardBody p {
+  color: var(--muted);
+  min-height: 45px;
+  margin: 10px 0 18px;
+  line-height: 1.5;
+}
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.small {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+
+/* SEARCH */
+
+.search {
+  width: 300px;
+  max-width: 100%;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: white;
+  padding: 14px 16px;
+  border-radius: 12px;
+  outline: none;
+}
+
+.search:focus,
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: rgba(216,173,98,.5);
+}
+
+
+/* AUTH */
+
+.authBox {
+  max-width: 480px;
+  margin: 40px auto;
+  padding: 40px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+}
+
+.authBox h1 {
+  font-size: 38px;
+  letter-spacing: -1px;
+}
+
+.authBox p {
+  color: var(--muted);
+  margin: 10px 0 30px;
+}
+
+.authBox label {
+  display: block;
+  color: #bbb;
+  font-size: 13px;
+  margin: 18px 0 7px;
+}
+
+.authBox input,
+.modalBox input,
+.modalBox textarea,
+.modalBox select {
+  width: 100%;
+  background: #09090d;
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 13px;
+  outline: none;
+}
+
+.authBox .button {
+  margin-top: 22px;
+}
+
+.textButton {
+  width: 100%;
+  border: 0;
+  background: none;
+  color: var(--gold);
+  margin-top: 18px;
+}
+
+.error {
+  color: #ff7777;
+  margin-top: 15px;
+  min-height: 18px;
+}
+
+
+/* DASHBOARD */
+
+.stats {
+  display: grid;
+  grid-template-columns:
+    repeat(4,1fr);
+  gap: 15px;
+  margin: 40px 0;
+}
+
+.stat {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 22px;
+}
+
+.stat b {
+  display: block;
+  font-size: 30px;
+}
+
+.stat span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 25px;
+}
+
+.tabs button {
+  background: none;
+  color: var(--muted);
+  border: none;
+  padding: 14px 18px;
+  border-bottom: 2px solid transparent;
+}
+
+.tabs button.active {
+  color: white;
+  border-color: var(--gold);
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 25px;
+  margin-bottom: 20px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.grow {
+  flex: 1;
+}
+
+.icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #181820;
+  font-size: 25px;
+}
+
+.badge {
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.badge.public {
+  background: rgba(91,190,120,.12);
+  color: #79d992;
+}
+
+.badge.private {
+  background: rgba(216,173,98,.12);
+  color: var(--gold);
+}
+
+
+/* PROJECT PAGE */
+
+.projectHero {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  padding: 40px 0;
+}
+
+.projectIcon {
+  width: 140px;
+  height: 140px;
+  border-radius: 28px;
+  background:
+    radial-gradient(
+      circle,
+      rgba(216,173,98,.2),
+      transparent
+    ),
+    #111118;
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  font-size: 60px;
+  flex-shrink: 0;
+}
+
+.projectHero p {
+  color: var(--muted);
+  margin: 12px 0 22px;
+}
+
+.version {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.version:last-child {
+  border-bottom: none;
+}
+
+
+/* MODAL */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.75);
+  backdrop-filter: blur(12px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  z-index: 100;
+}
+
+.modalBox {
+  width: min(550px,100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #111117;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 30px;
+  position: relative;
+  box-shadow: 0 30px 100px rgba(0,0,0,.7);
+}
+
+.modalBox h2 {
+  margin-bottom: 25px;
+}
+
+.modalBox input,
+.modalBox textarea,
+.modalBox select {
+  margin-bottom: 13px;
+}
+
+.modalBox textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.close {
+  position: absolute;
+  right: 20px;
+  top: 18px;
+  border: none;
+  background: none;
+  color: #aaa;
+  font-size: 28px;
+}
+
+.close:hover {
+  color: white;
+}
+
+
+/* ACCOUNT */
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pill {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #15151d;
+  color: var(--gold);
+  font-size: 13px;
+}
+
+.logout {
+  border: none;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.logout:hover {
+  color: white;
+}
+
+
+/* EMPTY */
+
+.empty {
+  border: 1px dashed var(--border);
+  border-radius: 15px;
+  padding: 50px;
+  text-align: center;
+  color: var(--muted);
+}
+
+
+/* HIDDEN */
+
+.hidden {
+  display: none !important;
+}
+
+
+/* MOBILE */
+
+@media(max-width:800px) {
+
+  .navbar {
+    padding: 0 20px;
+    gap: 15px;
+  }
+
+  .navbar nav {
+    display: none;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 70px;
+  }
+
+  .hero h1 {
+    font-size: 60px;
+  }
+
+  .heroCard {
+    display: none;
+  }
+
+  .stats {
+    grid-template-columns:
+      repeat(2,1fr);
+  }
+
+  .dashboardHeader,
+  .pageHeader,
+  .sectionHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .search {
+    width: 100%;
+  }
+
+  .projectHero {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .row,
+  .version {
+    flex-wrap: wrap;
+  }
+
+  .tabs {
+    overflow-x: auto;
+  }
+
+}</style>
+            </head>
+            <body>
+                
+
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Obsidian — Project Platform</title>
+  <link rel="stylesheet" href="style.css">
+
+
+
+
+<header class="navbar">
+
+  <a href="#home" class="logo">
+    <span>O</span>
+    OBSIDIAN
+  </a>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#discover">Discover</a>
+    <a href="#manage">Manage</a>
+  </nav>
+
+  <div id="accountArea">
+      <a href="#login" class="button">
+        Developer Login
+      </a>
+    </div>
+
+</header>
+
+
+<main>
+
+  <!-- HOME -->
+
+  <section id="homePage" class="page">
+
+    <div class="hero">
+
+      <div class="heroText">
+
+        <div class="eyebrow">
+          THE DEVELOPER PLATFORM
+        </div>
+
+        <h1>
+          Build.<br>
+          Release.<br>
+          <span>Discover.</span>
+        </h1>
+
+        <p>
+          Create projects, publish versions and share
+          your own custom project links.
+        </p>
+
+        <div class="heroButtons">
+
+          <a href="#discover" class="button gold">
+            Discover Projects
+          </a>
+
+          <a href="#signup" class="button">
+            Become a Developer
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="heroCard">
+
+        <div class="glow"></div>
+
+        <div class="fakeWindow">
+
+          <div class="windowTop">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+
+          <div class="windowContent">
+
+            <div class="fakeIcon">◈</div>
+
+            <h3>Your Project</h3>
+
+            <p>
+              Version 2.0 is now available.
+            </p>
+
+            <div class="fakeButton">
+              OPEN PROJECT
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="section">
+
+      <div class="sectionHeader">
+
+        <div>
+          <div class="eyebrow">DISCOVER</div>
+          <h2>Featured Projects</h2>
+        </div>
+
+        <a href="#discover" class="button">
+          View All
+        </a>
+
+      </div>
+
+      <div id="featuredGrid" class="projectGrid">
+      <div class="empty">
+        No public projects yet.
+      </div>
+    </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- DISCOVER -->
+
+  <section id="discoverPage" class="page hidden">
+
+    <div class="pageHeader">
+
+      <div>
+        <div class="eyebrow">EXPLORE</div>
+        <h1>Discover</h1>
+        <p>Find projects from developers.</p>
+      </div>
+
+      <input id="searchInput" class="search" placeholder="Search projects...">
+
+    </div>
+
+    <div id="discoverGrid" class="projectGrid"></div>
+
+  </section>
+
+
+
+  <!-- AUTH -->
+
+  <section id="authPage" class="page hidden">
+
+    <div class="authBox">
+
+      <div class="eyebrow">DEVELOPER ACCESS</div>
+
+      <h1 id="authTitle">
+        Create Developer Account
+      </h1>
+
+      <p id="authSubtitle">
+        Create projects and manage releases.
+      </p>
+
+
+      <div id="signupFields">
+
+        <label>Business name</label>
+
+        <input id="businessInput" placeholder="Your business">
+
+
+        <label>Developer name</label>
+
+        <input id="developerInput" placeholder="Your developer name">
+
+      </div>
+
+
+      <label>Username</label>
+
+      <input id="usernameInput" placeholder="Username">
+
+
+      <label>Password</label>
+
+      <input id="passwordInput" type="password" placeholder="Password">
+
+
+      <div id="authError" class="error"></div>
+
+
+      <button id="authButton" class="button gold full">
+        Create Account
+      </button>
+
+
+      <button id="switchAuth" class="textButton">
+        Already have an account? Sign in
+      </button>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- MANAGE -->
+
+  <section id="managePage" class="page hidden">
+
+    <div class="dashboardHeader">
+
+      <div>
+
+        <div class="eyebrow">
+          DEVELOPER DASHBOARD
+        </div>
+
+        <h1 id="welcomeText">
+          Welcome
+        </h1>
+
+        <p id="businessText"></p>
+
+      </div>
+
+      <button id="createProjectButton" class="button gold">
+        + Create Project
+      </button>
+
+    </div>
+
+
+    <div id="stats" class="stats"></div>
+
+
+    <div class="tabs">
+
+      <button data-tab="projects">
+        Projects
+      </button>
+
+      <button data-tab="versions">
+        Versions
+      </button>
+
+      <button data-tab="users">
+        Account
+      </button>
+
+      <button data-tab="analytics">
+        Analytics
+      </button>
+
+    </div>
+
+
+    <div id="dashboardContent"></div>
+
+  </section>
+
+
+
+  <!-- PROJECT -->
+
+  <section id="projectPage" class="page hidden">
+
+    <div id="projectContent"></div>
+
+  </section>
+
+</main>
+
+
+
+<!-- MODAL -->
+
+<div id="modal" class="modal hidden">
+
+  <div id="modalContent" class="modalBox"></div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+
+
+                <script>"use strict";
+
+/* =========================================
+   OBSIDIAN
+   Complete client-side project platform
+========================================= */
+
+const STORAGE_KEY = "obsidian_platform_v1";
+
+const state = loadState();
+
+let authMode = "signup";
+let currentTab = "projects";
+let selectedProjectId = null;
+
+
+/* =========================================
+   DATA
+========================================= */
+
+function defaultState() {
+  return {
+    users: [],
+    projects: [],
+    versions: [],
+    analytics: [],
+    session: null
+  };
+}
+
+
+function loadState() {
+
+  try {
+
+    const saved =
+      localStorage.getItem(STORAGE_KEY);
+
+    if (!saved)
+      return defaultState();
+
+    const parsed =
+      JSON.parse(saved);
+
+    return {
+      users: parsed.users || [],
+      projects: parsed.projects || [],
+      versions: parsed.versions || [],
+      analytics: parsed.analytics || [],
+      session: parsed.session || null
+    };
+
+  } catch (error) {
+
+    console.error(error);
+
+    return defaultState();
+  }
+}
+
+
+function saveState() {
+
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify(state)
+  );
+}
+
+
+/* =========================================
+   HELPERS
+========================================= */
+
+function createId() {
+
+  return (
+    Date.now().toString(36) +
+    Math.random()
+      .toString(36)
+      .slice(2, 9)
+  );
+}
+
+
+function escapeHTML(value) {
+
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+
+function getUser() {
+
+  return state.users.find(
+    user =>
+      user.id === state.session
+  ) || null;
+}
+
+
+function getProject(id) {
+
+  return state.projects.find(
+    project =>
+      project.id === id
+  ) || null;
+}
+
+
+function getVersions(projectId) {
+
+  return state.versions.filter(
+    version =>
+      version.projectId === projectId
+  );
+}
+
+
+function slugify(value) {
+
+  return String(value)
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+
+function validURL(value) {
+
+  try {
+
+    const url =
+      new URL(value);
+
+    return (
+      url.protocol === "http:" ||
+      url.protocol === "https:"
+    );
+
+  } catch {
+
+    return false;
+  }
+}
+
+
+function showPage(id) {
+
+  document
+    .querySelectorAll(".page")
+    .forEach(page =>
+      page.classList.add("hidden")
+    );
+
+  const page =
+    document.getElementById(id);
+
+  if (page)
+    page.classList.remove("hidden");
+
+  window.scrollTo(0, 0);
+}
+
+
+/* =========================================
+   ACCOUNT DISPLAY
+========================================= */
+
+function updateAccount() {
+
+  const area =
+    document.getElementById(
+      "accountArea"
+    );
+
+  const user =
+    getUser();
+
+  if (!user) {
+
+    area.innerHTML = `
+      <a
+        href="#login"
+        class="button"
+      >
+        Developer Login
+      </a>
+    `;
+
+    return;
+  }
+
+  area.innerHTML = `
+
+    <div class="account">
+
+      <span class="pill">
+        @${escapeHTML(user.username)}
+      </span>
+
+      <button
+        class="logout"
+        id="logoutButton"
+      >
+        Logout
+      </button>
+
+    </div>
+  `;
+
+  document
+    .getElementById("logoutButton")
+    .addEventListener(
+      "click",
+      logout
+    );
+}
+
+
+/* =========================================
+   HOME
+========================================= */
+
+function renderHome() {
+
+  showPage("homePage");
+
+  const grid =
+    document.getElementById(
+      "featuredGrid"
+    );
+
+  const projects =
+    state.projects
+      .filter(
+        project =>
+          project.published
+      )
+      .slice()
+      .reverse()
+      .slice(0, 6);
+
+  if (!projects.length) {
+
+    grid.innerHTML = `
+      <div class="empty">
+        No public projects yet.
+      </div>
+    `;
+
+    return;
+  }
+
+  grid.innerHTML =
+    projects
+      .map(createProjectCard)
+      .join("");
+}
+
+
+/* =========================================
+   DISCOVER
+========================================= */
+
+function renderDiscover() {
+
+  showPage("discoverPage");
+
+  const search =
+    document
+      .getElementById(
+        "searchInput"
+      )
+      .value
+      .trim()
+      .toLowerCase();
+
+  let projects =
+    state.projects.filter(
+      project =>
+        project.published
+    );
+
+  if (search) {
+
+    projects =
+      projects.filter(
+        project => {
+
+          const text =
+            (
+              project.name +
+              " " +
+              project.description
+            ).toLowerCase();
+
+          return text.includes(search);
+        }
+      );
+  }
+
+  const grid =
+    document.getElementById(
+      "discoverGrid"
+    );
+
+  if (!projects.length) {
+
+    grid.innerHTML = `
+      <div class="empty">
+        No projects found.
+      </div>
+    `;
+
+    return;
+  }
+
+  grid.innerHTML =
+    projects
+      .map(createProjectCard)
+      .join("");
+}
+
+
+function createProjectCard(project) {
+
+  const versionCount =
+    getVersions(project.id)
+      .length;
+
+  return `
+
+    <article class="card">
+
+      <div class="cover">
+        ${escapeHTML(
+          project.icon || "🎮"
+        )}
+      </div>
+
+      <div class="cardBody">
+
+        <h3>
+          ${escapeHTML(
+            project.name
+          )}
+        </h3>
+
+        <p>
+          ${escapeHTML(
+            project.description ||
+            "No description."
+          )}
+        </p>
+
+        <div class="foot">
+
+          <span class="small">
+            ${versionCount}
+            version${versionCount === 1 ? "" : "s"}
+          </span>
+
+          <a
+            href="#project/${encodeURIComponent(project.slug)}"
+            class="button gold"
+          >
+            Open
+          </a>
+
+        </div>
+
+      </div>
+
+    </article>
+  `;
+}
+
+
+/* =========================================
+   AUTH
+========================================= */
+
+function openAuth(mode) {
+
+  authMode = mode;
+
+  showPage("authPage");
+
+  const signup =
+    mode === "signup";
+
+  document.getElementById(
+    "authTitle"
+  ).textContent =
+    signup
+      ? "Create Developer Account"
+      : "Welcome Back";
+
+  document.getElementById(
+    "authSubtitle"
+  ).textContent =
+    signup
+      ? "Create projects and manage releases."
+      : "Sign in to your developer dashboard.";
+
+  document.getElementById(
+    "signupFields"
+  ).classList.toggle(
+    "hidden",
+    !signup
+  );
+
+  document.getElementById(
+    "authButton"
+  ).textContent =
+    signup
+      ? "Create Account"
+      : "Sign In";
+
+  document.getElementById(
+    "switchAuth"
+  ).textContent =
+    signup
+      ? "Already have an account? Sign in"
+      : "Need an account? Create one";
+
+  document.getElementById(
+    "authError"
+  ).textContent = "";
+}
+
+
+function handleAuth() {
+
+  const username =
+    document
+      .getElementById(
+        "usernameInput"
+      )
+      .value
+      .trim()
+      .toLowerCase();
+
+  const password =
+    document.getElementById(
+      "passwordInput"
+    ).value;
+
+  const error =
+    document.getElementById(
+      "authError"
+    );
+
+
+  error.textContent = "";
+
+
+  if (!username || !password) {
+
+    error.textContent =
+      "Enter your username and password.";
+
+    return;
+  }
+
+
+  if (authMode === "signup") {
+
+    const business =
+      document
+        .getElementById(
+          "businessInput"
+        )
+        .value
+        .trim();
+
+    const developer =
+      document
+        .getElementById(
+          "developerInput"
+        )
+        .value
+        .trim();
+
+
+    if (!business || !developer) {
+
+      error.textContent =
+        "Enter your business and developer name.";
+
+      return;
+    }
+
+
+    if (password.length < 6) {
+
+      error.textContent =
+        "Password must contain at least 6 characters.";
+
+      return;
+    }
+
+
+    const exists =
+      state.users.some(
+        user =>
+          user.username ===
+          username
+      );
+
+
+    if (exists) {
+
+      error.textContent =
+        "That username already exists.";
+
+      return;
+    }
+
+
+    const user = {
+
+      id: createId(),
+
+      business,
+
+      developer,
+
+      username,
+
+      password,
+
+      createdAt:
+        Date.now()
+
+    };
+
+
+    state.users.push(user);
+
+    state.session =
+      user.id;
+
+    saveState();
+
+    updateAccount();
+
+    location.hash =
+      "#manage";
+
+    return;
+  }
+
+
+  const user =
+    state.users.find(
+      user =>
+        user.username === username &&
+        user.password === password
+    );
+
+
+  if (!user) {
+
+    error.textContent =
+      "Incorrect username or password.";
+
+    return;
+  }
+
+
+  state.session =
+    user.id;
+
+  saveState();
+
+  updateAccount();
+
+  location.hash =
+    "#manage";
+}
+
+
+function logout() {
+
+  state.session = null;
+
+  saveState();
+
+  updateAccount();
+
+  location.hash =
+    "#home";
+}
+
+
+/* =========================================
+   DASHBOARD
+========================================= */
+
+function renderDashboard(
+  tab = currentTab
+) {
+
+  const user =
+    getUser();
+
+
+  if (!user) {
+
+    location.hash =
+      "#login";
+
+    return;
+  }
+
+
+  currentTab =
+    tab;
+
+  showPage(
+    "managePage"
+  );
+
+
+  const projects =
+    state.projects.filter(
+      project =>
+        project.ownerId ===
+        user.id
+    );
+
+
+  const versions =
+    state.versions.filter(
+      version =>
+        projects.some(
+          project =>
+            project.id ===
+            version.projectId
+        )
+    );
+
+
+  const views =
+    state.analytics.filter(
+      item =>
+        item.ownerId === user.id &&
+        item.type === "view"
+    ).length;
+
+
+  const opens =
+    state.analytics.filter(
+      item =>
+        item.ownerId === user.id &&
+        item.type === "open"
+    ).length;
+
+
+  document.getElementById(
+    "welcomeText"
+  ).textContent =
+    `Welcome, ${user.developer}`;
+
+
+  document.getElementById(
+    "businessText"
+  ).textContent =
+    `${user.business} • Developer workspace`;
+
+
+  document.getElementById(
+    "stats"
+  ).innerHTML = `
+
+    <div class="stat">
+      <b>${projects.length}</b>
+      <span>Projects</span>
+    </div>
+
+    <div class="stat">
+      <b>${versions.length}</b>
+      <span>Versions</span>
+    </div>
+
+    <div class="stat">
+      <b>${views}</b>
+      <span>Project Views</span>
+    </div>
+
+    <div class="stat">
+      <b>${opens}</b>
+      <span>Version Opens</span>
+    </div>
+
+  `;
+
+
+  document
+    .querySelectorAll(
+      ".tabs button"
+    )
+    .forEach(button => {
+
+      button.classList.toggle(
+        "active",
+        button.dataset.tab ===
+        tab
+      );
+
+    });
+
+
+  const content =
+    document.getElementById(
+      "dashboardContent"
+    );
+
+
+  if (tab === "projects") {
+
+    content.innerHTML = `
+
+      <div class="panel">
+
+        <div class="top">
+
+          <div>
+            <div class="eyebrow">
+              PROJECTS
+            </div>
+
+            <h2>Your Projects</h2>
+          </div>
+
+          <button
+            class="button gold"
+            id="dashboardCreateButton"
+          >
+            + New Project
+          </button>
+
+        </div>
+
+        ${
+          projects.length
+            ? projects
+                .map(
+                  dashboardProject
+                )
+                .join("")
+            : `
+              <div class="empty">
+                You haven't created a project yet.
+              </div>
+            `
+        }
+
+      </div>
+    `;
+
+
+    document
+      .getElementById(
+        "dashboardCreateButton"
+      )
+      .addEventListener(
+        "click",
+        () => openProjectModal()
+      );
+
+    return;
+  }
+
+
+  if (tab === "versions") {
+
+    content.innerHTML = `
+
+      <div class="panel">
+
+        <div class="eyebrow">
+          RELEASE MANAGEMENT
+        </div>
+
+        <h2>All Versions</h2>
+
+        ${
+          versions.length
+            ? versions
+                .map(
+                  dashboardVersion
+                )
+                .join("")
+            : `
+              <div class="empty">
+                No versions created yet.
+              </div>
+            `
+        }
+
+      </div>
+    `;
+
+    return;
+  }
+
+
+  if (tab === "users") {
+
+    content.innerHTML = `
+
+      <div class="panel">
+
+        <div class="eyebrow">
+          DEVELOPER ACCOUNT
+        </div>
+
+        <h2>Account</h2>
+
+        <div class="row">
+
+          <div class="icon">
+            👤
+          </div>
+
+          <div class="grow">
+
+            <b>
+              ${escapeHTML(
+                user.developer
+              )}
+            </b>
+
+            <div class="small">
+              @${escapeHTML(
+                user.username
+              )}
+              •
+              ${escapeHTML(
+                user.business
+              )}
+            </div>
+
+          </div>
+
+          <span class="badge public">
+            DEVELOPER
+          </span>
+
+        </div>
+
+      </div>
+    `;
+
+    return;
+  }
+
+
+  if (tab === "analytics") {
+
+    content.innerHTML = `
+
+      <div class="panel">
+
+        <div class="eyebrow">
+          ANALYTICS
+        </div>
+
+        <h2>Project Activity</h2>
+
+        <div class="row">
+
+          <div class="grow">
+            Project page views
+          </div>
+
+          <b>${views}</b>
+
+        </div>
+
+        <div class="row">
+
+          <div class="grow">
+            Version opens
+          </div>
+
+          <b>${opens}</b>
+
+        </div>
+
+      </div>
+    `;
+  }
+}
+
+
+function dashboardProject(
+  project
+) {
+
+  const versions =
+    getVersions(project.id)
+      .length;
+
+  return `
+
+    <div class="row">
+
+      <div class="icon">
+        ${escapeHTML(
+          project.icon || "🎮"
+        )}
+      </div>
+
+      <div class="grow">
+
+        <b>
+          ${escapeHTML(
+            project.name
+          )}
+        </b>
+
+        <div class="small">
+          #${escapeHTML(
+            project.slug
+          )}
+          •
+          ${versions} versions
+        </div>
+
+      </div>
+
+      <span class="badge ${
+        project.published
+          ? "public"
+          : "private"
+      }">
+
+        ${
+          project.published
+            ? "PUBLIC"
+            : "HIDDEN"
+        }
+
+      </span>
+
+      <button
+        class="button"
+        onclick="openManageProject('${project.id}')"
+      >
+        Manage
+      </button>
+
+    </div>
+  `;
+}
+
+
+function dashboardVersion(
+  version
+) {
+
+  const project =
+    getProject(
+      version.projectId
+    );
+
+  return `
+
+    <div class="version">
+
+      <div class="grow">
+
+        <b>
+          ${escapeHTML(
+            version.name
+          )}
+        </b>
+
+        <div class="small">
+          ${escapeHTML(
+            project?.name || "Unknown"
+          )}
+          •
+          v${escapeHTML(
+            version.number
+          )}
+        </div>
+
+      </div>
+
+      <span class="badge ${
+        version.private
+          ? "private"
+          : "public"
+      }">
+
+        ${
+          version.private
+            ? "PRIVATE"
+            : "PUBLIC"
+        }
+
+      </span>
+
+    </div>
+  `;
+}
+
+
+/* =========================================
+   PROJECT MODAL
+========================================= */
+
+function openProjectModal(
+  project = null
+) {
+
+  const editing =
+    !!project;
+
+
+  openModal(`
+
+    <button
+      class="close"
+      id="modalClose"
+    >
+      ×
+    </button>
+
+    <div class="eyebrow">
+      ${editing ? "EDIT" : "CREATE"}
+      PROJECT
+    </div>
+
+    <h2>
+      ${editing ? "Edit Project" : "New Project"}
+    </h2>
+
+
+    <label>Project name</label>
+
+    <input
+      id="projectName"
+      value="${
+        editing
+          ? escapeHTML(project.name)
+          : ""
+      }"
+      placeholder="My Awesome Game"
+    >
+
+
+    <label>Custom link</label>
+
+    <input
+      id="projectSlug"
+      value="${
+        editing
+          ? escapeHTML(project.slug)
+          : ""
+      }"
+      placeholder="my-awesome-game"
+      ${editing ? "disabled" : ""}
+    >
+
+
+    <label>Project URL</label>
+
+    <input
+      id="projectURL"
+      value="${
+        editing
+          ? escapeHTML(project.url)
+          : ""
+      }"
+      placeholder="https://example.com/game"
+    >
+
+
+    <label>Icon / Emoji</label>
+
+    <input
+      id="projectIcon"
+      value="${
+        editing
+          ? escapeHTML(project.icon)
+          : "🎮"
+      }"
+      placeholder="🎮"
+    >
+
+
+    <label>Description</label>
+
+    <textarea
+      id="projectDescription"
+      placeholder="Tell people about your project..."
+    >${
+      editing
+        ? escapeHTML(
+            project.description
+          )
+        : ""
+    }</textarea>
+
+
+    <label>
+      <input
+        type="checkbox"
+        id="projectPublished"
+        ${
+          !editing ||
+          project.published
+            ? "checked"
+            : ""
+        }
+      >
+
+      Show this project in Discover
+
+    </label>
+
+
+    <button
+      class="button gold full"
+      id="saveProjectButton"
+    >
+      Save Project
+    </button>
+
+  `);
+
+
+  document
+    .getElementById(
+      "modalClose"
+    )
+    .addEventListener(
+      "click",
+      closeModal
+    );
+
+
+  document
+    .getElementById(
+      "saveProjectButton"
+    )
+    .addEventListener(
+      "click",
+      () =>
+        saveProject(
+          editing
+            ? project.id
+            : null
+        )
+    );
+}
+
+
+function saveProject(
+  projectId
+) {
+
+  const user =
+    getUser();
+
+  if (!user) {
+
+    closeModal();
+
+    location.hash =
+      "#login";
+
+    return;
+  }
+
+
+  const name =
+    document
+      .getElementById(
+        "projectName"
+      )
+      .value
+      .trim();
+
+  let slug =
+    document
+      .getElementById(
+        "projectSlug"
+      )
+      .value
+      .trim();
+
+  const url =
+    document
+      .getElementById(
+        "projectURL"
+      )
+      .value
+      .trim();
+
+  const icon =
+    document
+      .getElementById(
+        "projectIcon"
+      )
+      .value
+      .trim() ||
+    "🎮";
+
+  const description =
+    document
+      .getElementById(
+        "projectDescription"
+      )
+      .value
+      .trim();
+
+  const published =
+    document
+      .getElementById(
+        "projectPublished"
+      )
+      .checked;
+
+
+  if (!name) {
+
+    alert(
+      "Enter a project name."
+    );
+
+    return;
+  }
+
+
+  if (!url || !validURL(url)) {
+
+    alert(
+      "Enter a valid project URL."
+    );
+
+    return;
+  }
+
+
+  if (!projectId) {
+
+    slug =
+      slugify(
+        slug || name
+      );
+
+
+    if (!slug) {
+
+      alert(
+        "Enter a valid custom link."
+      );
+
+      return;
+    }
+
+
+    const slugTaken =
+      state.projects.some(
+        project =>
+          project.slug === slug
+      );
+
+
+    if (slugTaken) {
+
+      alert(
+        "That custom link is already taken."
+      );
+
+      return;
+    }
+
+
+    const project = {
+
+      id: createId(),
+
+      ownerId:
+        user.id,
+
+      name,
+
+      slug,
+
+      url,
+
+      icon,
+
+      description,
+
+      published,
+
+      createdAt:
+        Date.now()
+
+    };
+
+
+    state.projects.push(
+      project
+    );
+
+
+    saveState();
+
+    closeModal();
+
+    renderDashboard(
+      "projects"
+    );
+
+    alert(
+      "Project created successfully! 🎉"
+    );
+
+    return;
+  }
+
+
+  const project =
+    getProject(
+      projectId
+    );
+
+
+  if (!project) {
+
+    alert(
+      "Project not found."
+    );
+
+    return;
+  }
+
+
+  if (
+    project.ownerId !==
+    user.id
+  ) {
+
+    alert(
+      "You don't own this project."
+    );
+
+    return;
+  }
+
+
+  project.name =
+    name;
+
+  project.url =
+    url;
+
+  project.icon =
+    icon;
+
+  project.description =
+    description;
+
+  project.published =
+    published;
+
+
+  saveState();
+
+  closeModal();
+
+  openManageProject(
+    project.id
+  );
+}
+
+
+/* =========================================
+   MANAGE PROJECT
+========================================= */
+
+function openManageProject(
+  projectId
+) {
+
+  const project =
+    getProject(
+      projectId
+    );
+
+  const user =
+    getUser();
+
+
+  if (!project || !user)
+    return;
+
+
+  if (
+    project.ownerId !==
+    user.id
+  ) {
+
+    alert(
+      "You don't own this project."
+    );
+
+    return;
+  }
+
+
+  selectedProjectId =
+    projectId;
+
+  renderManageProject();
+
+  showPage(
+    "projectPage"
+  );
+}
+
+
+function renderManageProject() {
+
+  const project =
+    getProject(
+      selectedProjectId
+    );
+
+
+  if (!project)
+    return;
+
+
+  const versions =
+    getVersions(
+      project.id
+    );
+
+
+  const baseURL =
+    location.href.split("#")[0];
+
+
+  document.getElementById(
+    "projectContent"
+  ).innerHTML = `
+
+    <div class="projectHero">
+
+      <div class="projectIcon">
+        ${escapeHTML(
+          project.icon || "🎮"
+        )}
+      </div>
+
+      <div>
+
+        <div class="eyebrow">
+          DEVELOPER PROJECT
+        </div>
+
+        <h1>
+          ${escapeHTML(
+            project.name
+          )}
+        </h1>
+
+        <p>
+          ${escapeHTML(
+            project.description || ""
+          )}
+        </p>
+
+        <a
+          class="button gold"
+          href="#project/${encodeURIComponent(project.slug)}"
+        >
+          View Project
+        </a>
+
+      </div>
+
+    </div>
+
+
+    <div class="panel">
+
+      <div class="eyebrow">
+        CUSTOM PROJECT LINK
+      </div>
+
+      <h2>
+        Your Link
+      </h2>
+
+      <div class="row">
+
+        <div class="grow">
+          <code>
+            ${escapeHTML(
+              baseURL
+            )}#project/${escapeHTML(
+              project.slug
+            )}
+          </code>
+        </div>
+
+        <button
+          class="button"
+          id="copyProjectLink"
+        >
+          Copy
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <div class="panel">
+
+      <div class="top">
+
+        <div>
+
+          <div class="eyebrow">
+            RELEASE MANAGEMENT
+          </div>
+
+          <h2>
+            Versions
+          </h2>
+
+        </div>
+
+        <button
+          class="button gold"
+          id="createVersionButton"
+        >
+          + Create Version
+        </button>
+
+      </div>
+
+
+      ${
+        versions.length
+          ? versions
+              .map(
+                manageVersion
+              )
+              .join("")
+          : `
+            <div class="empty">
+              Create your first version.
+            </div>
+          `
+      }
+
+    </div>
+
+
+    <div class="panel">
+
+      <div class="eyebrow">
+        PROJECT SETTINGS
+      </div>
+
+      <h2>
+        Manage Project
+      </h2>
+
+      <button
+        class="button"
+        id="editProjectButton"
+      >
+        Edit Project
+      </button>
+
+      <button
+        class="button danger"
+        id="deleteProjectButton"
+      >
+        Delete Project
+      </button>
+
+    </div>
+  `;
+
+
+  document
+    .getElementById(
+      "copyProjectLink"
+    )
+    .addEventListener(
+      "click",
+      async event => {
+
+        const link =
+          `${baseURL}#project/${project.slug}`;
+
+        try {
+
+          await navigator.clipboard.writeText(
+            link
+          );
+
+          event.target.textContent =
+            "Copied!";
+
+          setTimeout(
+            () =>
+              event.target.textContent =
+                "Copy",
+            1500
+          );
+
+        } catch {
+
+          alert(link);
+        }
+      }
+    );
+
+
+  document
+    .getElementById(
+      "createVersionButton"
+    )
+    .addEventListener(
+      "click",
+      () =>
+        openVersionModal()
+    );
+
+
+  document
+    .getElementById(
+      "editProjectButton"
+    )
+    .addEventListener(
+      "click",
+      () =>
+        openProjectModal(
+          project
+        )
+    );
+
+
+  document
+    .getElementById(
+      "deleteProjectButton"
+    )
+    .addEventListener(
+      "click",
+      () =>
+        deleteProject(
+          project.id
+        )
+    );
+}
+
+
+function manageVersion(
+  version
+) {
+
+  return `
+
+    <div class="version">
+
+      <div class="grow">
+
+        <b>
+          ${escapeHTML(
+            version.name
+          )}
+        </b>
+
+        <div class="small">
+
+          Version
+          ${escapeHTML(
+            version.number
+          )}
+
+          ${
+            version.notes
+              ? " • " +
+                escapeHTML(
+                  version.notes
+                )
+              : ""
+          }
+
+        </div>
+
+      </div>
+
+      <span class="badge ${
+        version.private
+          ? "private"
+          : "public"
+      }">
+
+        ${
+          version.private
+            ? "PRIVATE"
+            : "PUBLIC"
+        }
+
+      </span>
+
+      <button
+        class="button"
+        onclick="openVersionModal('${version.id}')"
+      >
+        Edit
+      </button>
+
+      <button
+        class="button danger"
+        onclick="deleteVersion('${version.id}')"
+      >
+        Delete
+      </button>
+
+    </div>
+  `;
+}
+
+
+/* =========================================
+   VERSION MODAL
+========================================= */
+
+function openVersionModal(
+  versionId = null
+) {
+
+  const project =
+    getProject(
+      selectedProjectId
+    );
+
+  if (!project)
+    return;
+
+
+  const version =
+    versionId
+      ? state.versions.find(
+          item =>
+            item.id ===
+            versionId
+        )
+      : null;
+
+
+  openModal(`
+
+    <button
+      class="close"
+      id="versionModalClose"
+    >
+      ×
+    </button>
+
+    <div class="eyebrow">
+      ${version ? "EDIT" : "CREATE"}
+      VERSION
+    </div>
+
+    <h2>
+      ${version ? "Edit Version" : "New Version"}
+    </h2>
+
+
+    <label>Version name</label>
+
+    <input
+      id="versionName"
+      value="${
+        version
+          ? escapeHTML(
+              version.name
+            )
+          : ""
+      }"
+      placeholder="Launch Version"
+    >
+
+
+    <label>Version number</label>
+
+    <input
+      id="versionNumber"
+      value="${
+        version
+          ? escapeHTML(
+              version.number
+            )
+          : ""
+      }"
+      placeholder="1.0.0"
+    >
+
+
+    <label>Version link</label>
+
+    <input
+      id="versionURL"
+      value="${
+        version
+          ? escapeHTML(
+              version.url
+            )
+          : ""
+      }"
+      placeholder="https://example.com/version"
+    >
+
+
+    <label>Visibility</label>
+
+    <select id="versionPrivate">
+
+      <option
+        value="public"
+        ${
+          !version ||
+          !version.private
+            ? "selected"
+            : ""
+        }
+      >
+        Public
+      </option>
+
+      <option
+        value="private"
+        ${
+          version?.private
+            ? "selected"
+            : ""
+        }
+      >
+        Private
+      </option>
+
+    </select>
+
+
+    <label>Private access code</label>
+
+    <input
+      id="versionCode"
+      value="${
+        version
+          ? escapeHTML(
+              version.code || ""
+            )
+          : ""
+      }"
+      placeholder="Only needed for private versions"
+    >
+
+
+    <label>Version notes</label>
+
+    <textarea
+      id="versionNotes"
+      placeholder="What's new?"
+    >${
+      version
+        ? escapeHTML(
+            version.notes || ""
+          )
+        : ""
+    }</textarea>
+
+
+    <button
+      class="button gold full"
+      id="saveVersionButton"
+    >
+      Save Version
+    </button>
+
+  `);
+
+
+  document
+    .getElementById(
+      "versionModalClose"
+    )
+    .addEventListener(
+      "click",
+      closeModal
+    );
+
+
+  document
+    .getElementById(
+      "saveVersionButton"
+    )
+    .addEventListener(
+      "click",
+      () =>
+        saveVersion(
+          versionId
+        )
+    );
+}
+
+
+function saveVersion(
+  versionId
+) {
+
+  const project =
+    getProject(
+      selectedProjectId
+    );
+
+
+  if (!project)
+    return;
+
+
+  const name =
+    document
+      .getElementById(
+        "versionName"
+      )
+      .value
+      .trim();
+
+  const number =
+    document
+      .getElementById(
+        "versionNumber"
+      )
+      .value
+      .trim();
+
+  const url =
+    document
+      .getElementById(
+        "versionURL"
+      )
+      .value
+      .trim();
+
+  const privateVersion =
+    document
+      .getElementById(
+        "versionPrivate"
+      )
+      .value ===
+      "private";
+
+  const code =
+    document
+      .getElementById(
+        "versionCode"
+      )
+      .value
+      .trim();
+
+  const notes =
+    document
+      .getElementById(
+        "versionNotes"
+      )
+      .value
+      .trim();
+
+
+  if (!name) {
+
+    alert(
+      "Enter a version name."
+    );
+
+    return;
+  }
+
+
+  if (!number) {
+
+    alert(
+      "Enter a version number."
+    );
+
+    return;
+  }
+
+
+  if (!url || !validURL(url)) {
+
+    alert(
+      "Enter a valid version URL."
+    );
+
+    return;
+  }
+
+
+  if (
+    privateVersion &&
+    !code
+  ) {
+
+    alert(
+      "Private versions need an access code."
+    );
+
+    return;
+  }
+
+
+  if (versionId) {
+
+    const version =
+      state.versions.find(
+        item =>
+          item.id ===
+          versionId
+      );
+
+
+    if (!version)
+      return;
+
+
+    version.name =
+      name;
+
+    version.number =
+      number;
+
+    version.url =
+      url;
+
+    version.private =
+      privateVersion;
+
+    version.code =
+      privateVersion
+        ? code
+        : "";
+
+    version.notes =
+      notes;
+
+
+  } else {
+
+    state.versions.push({
+
+      id:
+        createId(),
+
+      projectId:
+        project.id,
+
+      name,
+
+      number,
+
+      url,
+
+      private:
+        privateVersion,
+
+      code:
+        privateVersion
+          ? code
+          : "",
+
+      notes,
+
+      createdAt:
+        Date.now()
+
+    });
+
+  }
+
+
+  saveState();
+
+  closeModal();
+
+  renderManageProject();
+}
+
+
+/* =========================================
+   DELETE
+========================================= */
+
+function deleteVersion(
+  versionId
+) {
+
+  if (
+    !confirm(
+      "Delete this version?"
+    )
+  )
+    return;
+
+
+  state.versions =
+    state.versions.filter(
+      version =>
+        version.id !==
+        versionId
+    );
+
+
+  saveState();
+
+  renderManageProject();
+}
+
+
+function deleteProject(
+  projectId
+) {
+
+  if (
+    !confirm(
+      "Delete this project and all its versions?"
+    )
+  )
+    return;
+
+
+  state.projects =
+    state.projects.filter(
+      project =>
+        project.id !==
+        projectId
+    );
+
+
+  state.versions =
+    state.versions.filter(
+      version =>
+        version.projectId !==
+        projectId
+    );
+
+
+  saveState();
+
+  selectedProjectId =
+    null;
+
+  location.hash =
+    "#manage";
+}
+
+
+/* =========================================
+   PUBLIC PROJECT PAGE
+========================================= */
+
+function openPublicProject(
+  slug
+) {
+
+  const project =
+    state.projects.find(
+      item =>
+        item.slug ===
+        slug &&
+        item.published
+    );
+
+
+  showPage(
+    "projectPage"
+  );
+
+
+  if (!project) {
+
+    document.getElementById(
+      "projectContent"
+    ).innerHTML = `
+      <div class="empty">
+        Project not found.
+      </div>
+    `;
+
+    return;
+  }
+
+
+  const owner =
+    state.users.find(
+      user =>
+        user.id ===
+        project.ownerId
+    );
+
+
+  state.analytics.push({
+
+    id:
+      createId(),
+
+    type:
+      "view",
+
+    ownerId:
+      project.ownerId,
+
+    projectId:
+      project.id,
+
+    time:
+      Date.now()
+
+  });
+
+
+  saveState();
+
+
+  const versions =
+    getVersions(
+      project.id
+    );
+
+
+  document.getElementById(
+    "projectContent"
+  ).innerHTML = `
+
+    <div class="projectHero">
+
+      <div class="projectIcon">
+        ${escapeHTML(
+          project.icon || "🎮"
+        )}
+      </div>
+
+      <div>
+
+        <div class="eyebrow">
+          ${escapeHTML(
+            owner?.business ||
+            "DEVELOPER"
+          )}
+        </div>
+
+        <h1>
+          ${escapeHTML(
+            project.name
+          )}
+        </h1>
+
+        <p>
+          ${escapeHTML(
+            project.description ||
+            ""
+          )}
+        </p>
+
+        <a
+          class="button gold"
+          href="${escapeHTML(
+            project.url
+          )}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Open Project →
+        </a>
+
+      </div>
+
+    </div>
+
+
+    <div class="panel">
+
+      <div class="eyebrow">
+        RELEASES
+      </div>
+
+      <h2>
+        Versions
+      </h2>
+
+      ${
+        versions.length
+          ? versions
+              .map(
+                publicVersion
+              )
+              .join("")
+          : `
+            <div class="empty">
+              No versions available.
+            </div>
+          `
+      }
+
+    </div>
+  `;
+}
+
+
+function publicVersion(
+  version
+) {
+
+  return `
+
+    <div class="version">
+
+      <div class="grow">
+
+        <b>
+          ${escapeHTML(
+            version.name
+          )}
+        </b>
+
+        <div class="small">
+
+          v${escapeHTML(
+            version.number
+          )}
+
+          ${
+            version.notes
+              ? " • " +
+                escapeHTML(
+                  version.notes
+                )
+              : ""
+          }
+
+        </div>
+
+      </div>
+
+      <span class="badge ${
+        version.private
+          ? "private"
+          : "public"
+      }">
+
+        ${
+          version.private
+            ? "PRIVATE"
+            : "PUBLIC"
+        }
+
+      </span>
+
+      <button
+        class="button gold"
+        onclick="openVersion('${version.id}')"
+      >
+        ${
+          version.private
+            ? "Unlock"
+            : "Open"
+        }
+      </button>
+
+    </div>
+  `;
+}
+
+
+/* =========================================
+   OPEN VERSION
+========================================= */
+
+function openVersion(
+  versionId
+) {
+
+  const version =
+    state.versions.find(
+      item =>
+        item.id ===
+        versionId
+    );
+
+
+  if (!version)
+    return;
+
+
+  if (version.private) {
+
+    const code =
+      prompt(
+        "Enter the private version code:"
+      );
+
+
+    if (code === null)
+      return;
+
+
+    if (code !== version.code) {
+
+      alert(
+        "Incorrect access code."
+      );
+
+      return;
+    }
+  }
+
+
+  const project =
+    getProject(
+      version.projectId
+    );
+
+
+  if (!project)
+    return;
+
+
+  state.analytics.push({
+
+    id:
+      createId(),
+
+    type:
+      "open",
+
+    ownerId:
+      project.ownerId,
+
+    projectId:
+      project.id,
+
+    time:
+      Date.now()
+
+  });
+
+
+  saveState();
+
+
+  window.open(
+    version.url,
+    "_blank",
+    "noopener,noreferrer"
+  );
+}
+
+
+/* =========================================
+   MODAL
+========================================= */
+
+function openModal(
+  html
+) {
+
+  document.getElementById(
+    "modalContent"
+  ).innerHTML =
+    html;
+
+  document.getElementById(
+    "modal"
+  ).classList.remove(
+    "hidden"
+  );
+}
+
+
+function closeModal() {
+
+  document.getElementById(
+    "modal"
+  ).classList.add(
+    "hidden"
+  );
+}
+
+
+document
+  .getElementById("modal")
+  .addEventListener(
+    "click",
+    event => {
+
+      if (
+        event.target.id ===
+        "modal"
+      ) {
+
+        closeModal();
+      }
+
+    }
+  );
+
+
+/* =========================================
+   ROUTER
+========================================= */
+
+function route() {
+
+  updateAccount();
+
+  const hash =
+    location.hash || "#home";
+
+
+  if (
+    hash === "#home" ||
+    hash === "#"
+  ) {
+
+    renderHome();
+
+    return;
+  }
+
+
+  if (
+    hash === "#discover"
+  ) {
+
+    renderDiscover();
+
+    return;
+  }
+
+
+  if (
+    hash === "#signup"
+  ) {
+
+    openAuth("signup");
+
+    return;
+  }
+
+
+  if (
+    hash === "#login"
+  ) {
+
+    openAuth("login");
+
+    return;
+  }
+
+
+  if (
+    hash === "#manage"
+  ) {
+
+    renderDashboard(
+      currentTab
+    );
+
+    return;
+  }
+
+
+  if (
+    hash.startsWith(
+      "#project/"
+    )
+  ) {
+
+    const slug =
+      decodeURIComponent(
+        hash.substring(
+          "#project/".length
+        )
+      );
+
+
+    openPublicProject(
+      slug
+    );
+
+    return;
+  }
+
+
+  renderHome();
+}
+
+
+/* =========================================
+   EVENTS
+========================================= */
+
+document
+  .getElementById(
+    "authButton"
+  )
+  .addEventListener(
+    "click",
+    handleAuth
+  );
+
+
+document
+  .getElementById(
+    "switchAuth"
+  )
+  .addEventListener(
+    "click",
+    () => {
+
+      openAuth(
+        authMode === "signup"
+          ? "login"
+          : "signup"
+      );
+
+    }
+  );
+
+
+document
+  .getElementById(
+    "searchInput"
+  )
+  .addEventListener(
+    "input",
+    renderDiscover
+  );
+
+
+document
+  .getElementById(
+    "createProjectButton"
+  )
+  .addEventListener(
+    "click",
+    () =>
+      openProjectModal()
+  );
+
+
+document
+  .querySelectorAll(
+    ".tabs button"
+  )
+  .forEach(button => {
+
+    button.addEventListener(
+      "click",
+      () =>
+        renderDashboard(
+          button.dataset.tab
+        )
+    );
+
+  });
+
+
+window.addEventListener(
+  "hashchange",
+  route
+);
+
+
+/* =========================================
+   START
+========================================= */
+
+route();</script>
+            
+        
+    </body>
