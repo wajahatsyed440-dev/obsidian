@@ -777,7 +777,14 @@ select:focus {
   }
 
 }</style>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#07070b">
             </head>
+  <script>
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js");
+}
+</script>
             <body>
                 
 
